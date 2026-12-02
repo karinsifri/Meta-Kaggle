@@ -1,12 +1,12 @@
 # HW1 game plan (written 2/12/26)
 
-Plan for the rest of HW1 after the checkpoint. It's based on `assignments/hw1.pdf` and `notes/hw1-checkpoint-decisions.md`. Schema and task are already settled, so this covers building, validating and writing up. The "Be able to explain" lines are things to understand yourself, since you're accountable for everything submitted.
+Plan for the rest of HW1 after the checkpoint. It's based on `docs/hw1.pdf` and `notes/hw1-checkpoint-decisions.md`. Schema and task are already settled, so this covers building, validating and writing up. The "Be able to explain" lines are things to understand yourself, since you're accountable for everything submitted.
 
 ## Phase 0: Setup
 - **Freeze the snapshot.** Pick one Meta Kaggle download, record its date and keep it unchanged. The report needs the source link anyway.
-- **Get the course files.** You need `load_example.py` and the RelBench docs linked from the spec, and neither is in the repo yet. Read `load_example.py` early: it decides what the two `manifest.yaml` files must contain.
-- **Set up the environment.** Pick a package manager and pin pandas/pyarrow, duckdb, xgboost, scikit-learn, featuretools and relbench. Add a `requirements.txt` (or similar).
-- **Check the checkpoint feedback.** If the staff replied about the checkpoint, or anything relevant came up on Piazza, save it in `notes/` before going further.
+- **Get the course files.** Done: `docs/load_example.py` (gitignored). It reads `<out_dir>/manifest.yaml` and `tasks/<task>/manifest.yaml`; the exact manifest format is defined in relbench's `load.py`.
+- **Set up the environment.** Done (2/12/26): uv project, Python 3.12, `pyproject.toml` + `uv.lock`. relbench 3.1.0 from PyPI has the `load_dataset(path)` that `load_example.py` uses.
+- **Check the checkpoint feedback.** Done: approved conditionally, saved in `notes/hw1-checkpoint-feedback.md`.
 
 ## Phase 1: Close the open verification items
 Each takes a short DuckDB query.
@@ -14,6 +14,7 @@ Each takes a short DuckDB query.
 2. Check the inferred FKs, e.g. `KernelVersions.ScriptId -> Kernels.Id`. Measure the share of orphan keys and decide whether to drop those rows or keep them.
 3. Decide on `ScriptLanguageId` / `AcceleratorTypeId`: drop them or make them categorical.
 4. Plot activity volume per month across the whole history. Phase 2 depends on this plot.
+5. **Staff condition (see `hw1-checkpoint-feedback.md`):** after applying the dropping rules, list the surviving non-key columns per table by type. Confirm there are real numeric, categorical and text columns, not just IDs and dates.
 
 Be able to explain: why a column like `CurrentRanking` leaks the future, and why `RequestDate` doesn't.
 

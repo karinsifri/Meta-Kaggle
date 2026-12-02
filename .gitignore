@@ -222,5 +222,8 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-# Course assignment specs (course staff material, kept local only)
-assignments/*.pdf
+# PDFs in docs/: course specs (staff material) and the compiled report (build output; the .tex source is committed)
+docs/*.pdf
+
+# Course-supplied loader (staff material, kept local only)
+docs/load_example.py

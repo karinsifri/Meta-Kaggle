@@ -16,9 +16,9 @@ Course materials (lecture modules, tutorials, reading list) are at `https://benn
 
 ## Assignments
 
-Assignment specs are in `assignments/`. When a question touches the requirements, quote the spec itself rather than this summary. The PDFs are gitignored because they're course staff material and aren't posted on the course website, so they exist only in the student's local clone.
+Assignment specs are in `docs/`. When a question touches the requirements, quote the spec itself rather than this summary. The spec PDFs are gitignored because they're course staff material and aren't posted on the course website, so they exist only in the student's local clone. The course's `docs/load_example.py` is gitignored for the same reason. The student's report also goes in `docs/`: its `.tex` sources are committed, while the compiled PDF is ignored by the `docs/*.pdf` rule as a build output. Run the loader as `uv run python docs/load_example.py <out_dir> <task_name>`. It reads `<out_dir>/manifest.yaml` (which must give `val_timestamp`/`test_timestamp`) and `tasks/<task_name>/manifest.yaml` plus `{train,val,test}.parquet`.
 
-`assignments/hw1.pdf` is HW1, "Designing a Relational Prediction Task". The database and task built for it are reused in HW2. In brief:
+`docs/hw1.pdf` is HW1, "Designing a Relational Prediction Task". The database and task built for it are reused in HW2. In brief:
 - **Schema:** at least 5 tables, not a star, with numeric, categorical, text and date columns, and at least 100K tuples overall.
 - **Task:** an entity-level, temporal classification or regression task with at least 10K target rows. The train/val/test split is temporal and must avoid leakage. Val and test need at least 1K rows each. For classification, no class may be below 10%. Metrics are AUC for classification, MAE and nMAE for regression.
 - **Baselines:**
@@ -37,15 +37,17 @@ Assignment specs are in `assignments/`. When a question touches the requirements
 Summaries of earlier conversations (including ones in the claude.ai project) are kept in `notes/`. Read them before helping with an assignment. They record choices that have already been made and submitted:
 
 - `notes/hw1-checkpoint-decisions.md`: the HW1 checkpoint (submitted 15/11/26). It covers the Meta Kaggle snapshot and the 19 tables kept in the schema, the column-dropping rules, the user-retention task (30-day windows, AUC, temporal split with a gap) and the open items still to do for HW1.
+- `notes/hw1-checkpoint-feedback.md`: the staff reply to the checkpoint (approved conditionally: the final schema must keep real numeric, categorical and text columns).
 - `notes/hw1-game-plan.md`: the phased plan for finishing HW1 after the checkpoint (setup, verification, split design, `prepare_data.py`, baselines, report), with the stop points where later work could be invalidated.
 
 Treat these as settled unless the student brings them up again. If a later conversation changes or adds decisions, update the notes file or add a new one.
 
 ## Current state
 
-So far the repo holds only documentation: this file, `notes/` and the local-only `assignments/`. No HW1 code exists yet (no `prepare_data.py`), and there's no dependency manifest, linter config or tests. Don't assume any framework, package manager or test runner. Check what has been added since, and update this file once code and tooling are in place.
+So far the repo holds documentation (this file, `notes/`, `docs/`) and the uv environment (`pyproject.toml`, `uv.lock`). No HW1 code exists yet (no `prepare_data.py`), and there's no linter config or tests. Don't assume a test runner. Check what has been added since, and update this file as code and tooling are added.
 
 ## Workflow
 
+- Python environment is managed with **uv**, which the student is learning, so explain uv commands rather than running them silently. Dependencies are in `pyproject.toml` with exact versions in `uv.lock` (both committed). `.venv/` is generated and ignored. Run code with `uv run ...`. The course's loader uses `relbench.load_dataset(path)` from relbench 3.1.0 (PyPI). The manifest format it expects is defined in `.venv/Lib/site-packages/relbench/load.py`, so check that file rather than guessing.
 - Development happens on Windows. The Bash tool runs Git Bash, so use POSIX paths and syntax there.
 - The student works alone with a linear history. Commit directly to `main`, with no feature branches. Commit only when the student explicitly asks, and leave other changes uncommitted. A request to commit once doesn't carry over to later edits. Push only when asked.
