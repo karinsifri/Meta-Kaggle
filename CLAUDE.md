@@ -37,6 +37,7 @@ Assignment specs are in `assignments/`. When a question touches the requirements
 Summaries of earlier conversations (including ones in the claude.ai project) are kept in `notes/`. Read them before helping with an assignment. They record choices that have already been made and submitted:
 
 - `notes/hw1-checkpoint-decisions.md`: the HW1 checkpoint (submitted 15/11/26). It covers the Meta Kaggle snapshot and the 19 tables kept in the schema, the column-dropping rules, the user-retention task (30-day windows, AUC, temporal split with a gap) and the open items still to do for HW1.
+- `notes/hw1-game-plan.md`: the phased plan for finishing HW1 after the checkpoint (setup, verification, split design, `prepare_data.py`, baselines, report), with the stop points where later work could be invalidated.
 
 Treat these as settled unless the student brings them up again. If a later conversation changes or adds decisions, update the notes file or add a new one.
 
