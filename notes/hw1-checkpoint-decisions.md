@@ -23,3 +23,24 @@ Split: temporal, with a 30-day gap so label windows don't cross splits.
 - Check the trivial-task risk (baseline AUC).
 - Memory is limited on Kaggle: use DuckDB / chunked reads; filter by time range early in prepare_data.py.
 - Limitations to report: notebook votes missing (KernelVotes empty); only notebooks public at the snapshot are included.
+
+## Snapshot (decided 2/12/26, after the checkpoint)
+- Kaggle keeps only the latest version of Meta Kaggle (dataset page: "Only the latest version of the dataset is accessible"), so the checkpoint-era data (14/11, explored in a Kaggle notebook) can't be re-downloaded.
+- Decision: download the latest version on 2/12/2026 into `data/raw/` (gitignored) and freeze it. The graders get the frozen copy with the submission or through a cloud-storage link.
+- The snapshot was taken mid-day, so its last day is partial. Phase 2 split dates and label windows must end before the snapshot time.
+- Kept as a zip (`data/meta-kaggle.zip`, downloaded without `--unzip`), extracted to `data/raw/`.
+- Dataset metadata (from the Kaggle page, 2/12/26): license **Apache 2.0**, which allows redistributing the copy (include the license notice). DOI 10.34740/kaggle/ds/9. Citation for the report:
+  ```
+  @misc{megan_risdal_timo_bozsolik_2022,
+      title={Meta Kaggle},
+      url={https://www.kaggle.com/ds/9},
+      DOI={10.34740/KAGGLE/DS/9},
+      publisher={Kaggle},
+      author={Megan Risdal and Timo Bozsolik},
+      year={2022}
+  }
+  ```
+- The page gives no exact update time ("Updated 5 hours ago") and no temporal coverage. Find the snapshot's real end from the newest timestamps in the data (Phase 1).
+
+### Open: how to deliver the frozen data to the graders
+Several GB is probably too big for the submission system. Ask on Piazza whether they want a cloud-storage link (and which kind) or something else. Decide before submitting.

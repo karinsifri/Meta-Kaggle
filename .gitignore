@@ -227,3 +227,6 @@ docs/*.pdf
 
 # Course-supplied loader (staff material, kept local only)
 docs/load_example.py
+
+# Raw Meta Kaggle snapshot and generated datasets (several GB, re-downloadable)
+data/

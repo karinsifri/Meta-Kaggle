@@ -3,7 +3,7 @@
 Plan for the rest of HW1 after the checkpoint. It's based on `docs/hw1.pdf` and `notes/hw1-checkpoint-decisions.md`. Schema and task are already settled, so this covers building, validating and writing up. The "Be able to explain" lines are things to understand yourself, since you're accountable for everything submitted.
 
 ## Phase 0: Setup
-- **Freeze the snapshot.** Pick one Meta Kaggle download, record its date and keep it unchanged. The report needs the source link anyway.
+- **Freeze the snapshot.** Decided: latest version downloaded 2/12/2026 into `data/raw/`, frozen, shared with graders (Kaggle keeps only the latest version). See `hw1-checkpoint-decisions.md`.
 - **Get the course files.** Done: `docs/load_example.py` (gitignored). It reads `<out_dir>/manifest.yaml` and `tasks/<task>/manifest.yaml`; the exact manifest format is defined in relbench's `load.py`.
 - **Set up the environment.** Done (2/12/26): uv project, Python 3.12, `pyproject.toml` + `uv.lock`. relbench 3.1.0 from PyPI has the `load_dataset(path)` that `load_example.py` uses.
 - **Check the checkpoint feedback.** Done: approved conditionally, saved in `notes/hw1-checkpoint-feedback.md`.
@@ -13,7 +13,7 @@ Each takes a short DuckDB query.
 1. Check that `TeamMemberships.RequestDate` <= that user's first submission for the team. That tells you whether using RequestDate as the time is valid.
 2. Check the inferred FKs, e.g. `KernelVersions.ScriptId -> Kernels.Id`. Measure the share of orphan keys and decide whether to drop those rows or keep them.
 3. Decide on `ScriptLanguageId` / `AcceleratorTypeId`: drop them or make them categorical.
-4. Plot activity volume per month across the whole history. Phase 2 depends on this plot.
+4. Plot activity volume per month across the whole history, and find the newest timestamp per table, which is the real snapshot end. Phase 2 depends on both.
 5. **Staff condition (see `hw1-checkpoint-feedback.md`):** after applying the dropping rules, list the surviving non-key columns per table by type. Confirm there are real numeric, categorical and text columns, not just IDs and dates.
 
 Be able to explain: why a column like `CurrentRanking` leaks the future, and why `RequestDate` doesn't.
