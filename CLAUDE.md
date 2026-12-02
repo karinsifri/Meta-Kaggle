@@ -48,3 +48,4 @@ The repository has only just been set up. It holds the README, a standard Python
 
 - Development happens on Windows. The Bash tool runs Git Bash, so use POSIX paths and syntax there.
 - `.idea/` is untracked. Don't commit it unless asked.
+- The student works alone with a linear history. Commit directly to `main`, with no feature branches. Committing or pushing still needs the student's request.
