@@ -3,7 +3,7 @@
 Plan for the rest of HW1 after the checkpoint. It's based on `docs/hw1.pdf` and `notes/hw1-checkpoint-decisions.md`. Schema and task are already settled, so this covers building, validating and writing up. The "Be able to explain" lines are things to understand yourself, since you're accountable for everything submitted.
 
 ## Phase 0: Setup
-- **Freeze the snapshot.** Decided: latest version downloaded 2/12/2026 into `data/raw/`, frozen, shared with graders (Kaggle keeps only the latest version). See `hw1-checkpoint-decisions.md`.
+- **Freeze the snapshot.** Done: latest version downloaded 2/12/2026 into `data/raw/`, frozen, shared with graders (Kaggle keeps only the latest version). See `hw1-checkpoint-decisions.md`.
 - **Get the course files.** Done: `docs/load_example.py` (gitignored). It reads `<out_dir>/manifest.yaml` and `tasks/<task>/manifest.yaml`; the exact manifest format is defined in relbench's `load.py`.
 - **Set up the environment.** Done (2/12/26): uv project, Python 3.12, `pyproject.toml` + `uv.lock`. relbench 3.1.0 from PyPI has the `load_dataset(path)` that `load_example.py` uses.
 - **Check the checkpoint feedback.** Done: approved conditionally, saved in `notes/hw1-checkpoint-feedback.md`.

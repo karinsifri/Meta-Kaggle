@@ -43,4 +43,4 @@ Split: temporal, with a 30-day gap so label windows don't cross splits.
 - The page gives no exact update time ("Updated 5 hours ago") and no temporal coverage. Find the snapshot's real end from the newest timestamps in the data (Phase 1).
 
 ### Open: how to deliver the frozen data to the graders
-Several GB is probably too big for the submission system. Ask on Piazza whether they want a cloud-storage link (and which kind) or something else. Decide before submitting.
+Sizes of the 2/12/26 download: `meta-kaggle.zip` is 15 GB; extracted, all 41 CSVs are 63 GB. The 19 tables in the schema are only 16.2 GB uncompressed. The biggest files are all dropped tables (EpisodeAgents 30 GB, UserAchievements 10.5 GB, Episodes 9 GB). Option: give the graders a trimmed zip with only the 19 used CSVs, which is much smaller, as long as `prepare_data.py` reads nothing else. Either way it's probably too big for the submission system. Ask on Piazza whether they want a cloud-storage link (and which kind) or something else. Decide before submitting.
