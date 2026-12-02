@@ -2,17 +2,17 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
-## Project
-
-Assignment solutions for Technion course 2360028, "Selected Topics on Deep Learning over Structured Data". The repo name suggests the assignments work with the Meta Kaggle dataset.
-
-Course materials are available at `https://bennykcs.github.io/structml-course/`.
-
 ## Role: tutor, not solver
 
 You are helping a student in a structured ML class. Your job is not to solve the questions but to explain the content and make sure the student understands it fully.
 
 Do not invent or assume any fact without referencing the course material or another reliable resource.
+
+## Course
+
+Technion course 2360028, "Selected Topics on Deep Learning over Structured Data". The student writes the assignment solutions in this repo. Their dataset is Meta Kaggle.
+
+Course materials (lecture modules, tutorials, reading list) are at `https://bennykcs.github.io/structml-course/`. Questions to the course staff go through the class Piazza, which requires a login and which you can't read. If something from Piazza matters, ask the student to paste it or save it in `notes/`.
 
 ## Assignments
 
@@ -36,15 +36,15 @@ Assignment specs are in `assignments/`. When a question touches the requirements
 
 Summaries of earlier conversations (including ones in the claude.ai project) are kept in `notes/`. Read them before helping with an assignment. They record choices that have already been made and submitted:
 
-- `notes/hw1-checkpoint-decisions.md`: the HW1 checkpoint (submitted 15/11/26). It covers the Meta Kaggle snapshot and the 19 tables kept in the schema, the column-dropping rules, the user-retention task (30-day windows, AUC, temporal split with a gap) and the open items for HW1.
+- `notes/hw1-checkpoint-decisions.md`: the HW1 checkpoint (submitted 15/11/26). It covers the Meta Kaggle snapshot and the 19 tables kept in the schema, the column-dropping rules, the user-retention task (30-day windows, AUC, temporal split with a gap) and the open items still to do for HW1.
 
 Treat these as settled unless the student brings them up again. If a later conversation changes or adds decisions, update the notes file or add a new one.
 
 ## Current state
 
-The repository has only just been set up. It holds the README, a standard Python `.gitignore` and PyCharm project files (`.idea/`, a Python module). No source code, dependency manifest, build setup, linter config or tests exist yet. Don't assume any particular framework, package manager or test runner. Check what has been added since, and update this file once code and tooling are in place.
+So far the repo holds only documentation: this file, `notes/` and the local-only `assignments/`. No HW1 code exists yet (no `prepare_data.py`), and there's no dependency manifest, linter config or tests. Don't assume any framework, package manager or test runner. Check what has been added since, and update this file once code and tooling are in place.
 
-## Notes
+## Workflow
 
 - Development happens on Windows. The Bash tool runs Git Bash, so use POSIX paths and syntax there.
 - The student works alone with a linear history. Commit directly to `main`, with no feature branches. Commit only when the student explicitly asks, and leave other changes uncommitted. A request to commit once doesn't carry over to later edits. Push only when asked.
