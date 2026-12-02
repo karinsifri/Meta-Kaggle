@@ -47,5 +47,4 @@ The repository has only just been set up. It holds the README, a standard Python
 ## Notes
 
 - Development happens on Windows. The Bash tool runs Git Bash, so use POSIX paths and syntax there.
-- The PyCharm settings in `.idea/` are gitignored.
-- The student works alone with a linear history. Commit directly to `main`, with no feature branches. Committing or pushing still needs the student's request.
+- The student works alone with a linear history. Commit directly to `main`, with no feature branches. Commit only when the student explicitly asks, and leave other changes uncommitted. A request to commit once doesn't carry over to later edits. Push only when asked.
