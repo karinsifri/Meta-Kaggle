@@ -45,7 +45,7 @@ Treat these as settled unless the student brings them up again. If a later conve
 
 ## Current state
 
-So far the repo holds documentation (this file, `notes/`, `docs/`) and the uv environment (`pyproject.toml`, `uv.lock`). No HW1 code exists yet (no `prepare_data.py`), and there's no linter config or tests. Don't assume a test runner. Check what has been added since, and update this file as code and tooling are added.
+So far the repo holds documentation (this file, `notes/`, `docs/`), the uv environment (`pyproject.toml`, `uv.lock`) and one exploration notebook (`notebooks/01_timestamps.ipynb`, Phase 1). The raw snapshot is in `data/raw/` (ignored). No pipeline code exists yet (no `src/`, no `prepare_data.py`), and there's no linter config or tests. Don't assume a test runner. Check what has been added since, and update this file as code and tooling are added.
 
 ## Code layout
 

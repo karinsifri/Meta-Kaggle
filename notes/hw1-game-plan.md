@@ -10,6 +10,8 @@ Plan for the rest of HW1 after the checkpoint. It's based on `docs/hw1.pdf` and 
 
 ## Phase 1: Close the open verification items
 Each takes a short DuckDB query.
+
+**Status (2/12/26):** in progress in `notebooks/01_timestamps.ipynb`. Done: time columns for the single-date tables, the `Kernels`/`KernelVersions` public-visibility decision, and the investigation of notebooks without `MadePublicDate` (the `kerneler` bot). Next: the remaining `TIME_COLS` choices (`ForumTopics`, `Competitions`, `Submissions`, `Datasets`, `DatasetTaskSubmissions`, `ModelVersions`), `time_range()` + per-table summary (item 4), the open decisions in `hw1-data-findings.md` (NULL rows, bot accounts in the task population), then items 1-3 and 5.
 1. Check that `TeamMemberships.RequestDate` <= that user's first submission for the team. That tells you whether using RequestDate as the time is valid.
 2. Check the inferred FKs, e.g. `KernelVersions.ScriptId -> Kernels.Id`. Measure the share of orphan keys and decide whether to drop those rows or keep them.
 3. Decide on `ScriptLanguageId` / `AcceleratorTypeId`: drop them or make them categorical.
