@@ -58,6 +58,7 @@ These refine the checkpoint's activity definition and time columns. Evidence: `n
    - In the report, "active" for notebooks means "published or updated something visible". State this explicitly.
    - Featuretools' windowed aggregates use the time column (the visible date), so its automatic recency features show a spike on the publish day, while manual features can use `CreationDate`. Mention this when comparing the manual and automatic baselines.
    - **Limitation:** Datasets and Models can also be private first, but have no made-public column, so they're timed by `CreationDate`. Check whether their last weeks look thinner.
+   - **`ModelVersions`** (decided 3/12/26): time column = `CreationDate`. `ModelVersions.OriginalPublishDate` isn't a made-public column. It's an outside release date, 99.3% NULL and never after creation (see `hw1-data-findings.md`). It's kept as a regular column because it carries a signal (a re-upload of an older model) and satisfies rule 3. No baseline feature has to be built from it.
 3. **Rule for every table: any date column other than the time column must be <= the row's time column**, so that its value is known when the row becomes visible. Columns that break this (e.g. `MedalAwardDate`, a deadline after the time column) are dropped or must be justified in the report's leakage section.
 
 ### Open: notebooks without `MadePublicDate`

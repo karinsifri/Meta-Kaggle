@@ -23,6 +23,15 @@ Inferred types (`DESCRIBE`): `Id`, `ForumTopicId`, `PostUserId`, `Medal` BIGINT;
 - The last day is partial, so **treat the data as complete only through 2026-12-01**. No label window may end after that.
 - TODO: newest timestamp for each of the 19 tables (the end may differ per table). `Teams` has no time column of its own (derived from `TeamMemberships.RequestDate`), and `Forums` is static.
 
+## ModelVersions (checked 3/12/26)
+Inferred types: `Id`, `ModelId`, `CreatorUserId` BIGINT; `Title`, `Subtitle`, `ModelCard`, `CreationDate` VARCHAR; `OriginalPublishDate` DATE.
+- `CreationDate` is text in `MM/DD/YYYY HH:MM:SS` (parse with `US_TS`). It has 0 NULLs in 46,962 rows.
+- **`OriginalPublishDate` is NULL in 46,648 rows (99.3%).** Only 314 rows have it.
+- **It's an outside release date, not a Kaggle "made public" date.** Compared with `CreationDate::DATE`: 276 are before (median gap 820.5 days, max 862), 38 are on the same day, and **0 are after**.
+- The median and max gaps are close together, which suggests one batch of older models uploaded ~2.3 years after release. Not verified: group the 276 by creation date to check.
+- Round creation times are negligible. `00:00:00` is the most common time of day but covers only 9 rows (8 of them with a publish date). Other top times have 5-6 rows, from versions uploaded within the same second.
+- Decision: see "Time handling and public visibility" in `hw1-checkpoint-decisions.md`.
+
 ## Kernels without `MadePublicDate` (investigated 2/12/26)
 24,107 of 2,069,340 notebooks have no `MadePublicDate`.
 - **186 have no `CreationDate` either.** These are empty shells: no current or first version, 0 views/comments/votes, slugs like `notebookda31d416db`, `meow1-1`, `demo1`. Dropping them is easy to justify.
