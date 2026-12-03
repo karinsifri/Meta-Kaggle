@@ -22,3 +22,16 @@ Inferred types (`DESCRIBE`): `Id`, `ForumTopicId`, `PostUserId`, `Medal` BIGINT;
 - The file times inside the zip suggest the CSVs were written around 21:46 UTC and the zip around 22:37 UTC. This is an inference about how zip timestamps were stored, not documented.
 - The last day is partial, so **treat the data as complete only through 2026-12-01**. No label window may end after that.
 - TODO: newest timestamp for each of the 19 tables (the end may differ per table). `Teams` has no time column of its own (derived from `TeamMemberships.RequestDate`), and `Forums` is static.
+
+## Kernels without `MadePublicDate` (investigated 2/12/26)
+24,107 of 2,069,340 notebooks have no `MadePublicDate`.
+- **186 have no `CreationDate` either.** These are empty shells: no current or first version, 0 views/comments/votes, slugs like `notebookda31d416db`, `meow1-1`, `demo1`. Dropping them is easy to justify.
+- **The other 23,921 come from one period with sharp edges.** By creation month the NULL share is 0% until June 2018, 0.7% in July 2018, ~34% in Aug-Oct 2018, 15-27% until Oct 2019, 9.9% in Nov 2019, and 0% from Dec 2019 on.
+- **They're auto-generated starter notebooks.** Within 2018-2019, 98.5% of the NULL rows have slugs `starter-<dataset>-<hash>`, against 2.0% of the notebooks with a date.
+- **One account made 87% of them.** User **2080166 = `kerneler` / "Kaggle Kerneler"** (registered 2018-07-19, matching when the NULLs start) has 20,773 of the 23,921. The next authors have 105 (user 9028, which looks like a course/exercise account), 54, 47... "Kaggle Kerneler" is also listed as a collaborator on the Meta Kaggle dataset page.
+- These are real public notebooks (they have versions and thousands of views), but they aren't human activity.
+
+### Open decisions
+1. NULL-`MadePublicDate` rows: drop them, or time them by `CreationDate`. Note that `EvaluationDate` is NOT a usable fallback, since it can be years after creation (looks like the last run).
+2. Bot/system accounts in the task population: should `kerneler` and other system accounts (e.g. "Kaggle Team Bot" from the dataset's collaborators) be excluded from the retention entities, and how to identify them? `Users.PerformanceTier` is 5 for `kerneler`; whether 5 means staff/system is unverified, and it's a snapshot column (fine for filtering only if justified).
+3. The 2,337 `starter-` notebooks that do have a `MadePublicDate` (same period): check whether they're also from `kerneler`.
