@@ -44,3 +44,21 @@ Split: temporal, with a 30-day gap so label windows don't cross splits.
 
 ### Open: how to deliver the frozen data to the graders
 Sizes of the 2/12/26 download: `meta-kaggle.zip` is 15 GB; extracted, all 41 CSVs are 63 GB. The 19 tables in the schema are only 16.2 GB uncompressed. The biggest files are all dropped tables (EpisodeAgents 30 GB, UserAchievements 10.5 GB, Episodes 9 GB). Option: give the graders a trimmed zip with only the 19 used CSVs, which is much smaller, as long as `prepare_data.py` reads nothing else. Either way it's probably too big for the submission system. Ask on Piazza whether they want a cloud-storage link (and which kind) or something else. Decide before submitting.
+
+## Time handling and public visibility (decided 2/12/26, after the checkpoint)
+These refine the checkpoint's activity definition and time columns. Evidence: `notebooks/01_timestamps.ipynb` and `notes/hw1-data-findings.md`.
+
+1. **Day resolution everywhere.** Timestamps are truncated to dates and the time of day is ignored. RelBench's `Table.upto(t)` keeps rows with `time_col <= t` (inclusive, `relbench/base/table.py`), so:
+   - prediction time t means **the end of day t**: events dated <= t are visible as features;
+   - the label window is **(t, t+30]**, starting the day after t, so each event counts in exactly one place (features or label);
+   - the partial snapshot day 2/12/2026 is dropped, and the last full day is 1/12/2026.
+2. **Only public activity counts, timed by when it became visible.** Kaggle's data contains only content that is public at the snapshot, and it records some items as public only after they were created. Timing them by creation would leave the last weeks before the snapshot (the test period) missing work that is still private, which biases the labels. So:
+   - **`Kernels`**: time column = `MadePublicDate` (DATE). Checked: it's never before the creation date (0 cases), 62% are made public on the creation day, and 37% later (median 4 days). `CreationDate` is kept as a regular column.
+   - **`KernelVersions`**: all versions are kept. Time column = **derived**: the later of the version's `CreationDate` (as a date) and its notebook's `MadePublicDate`. Of 19.8M versions, 35% were created before the notebook was public, 36% on the public day and 28% after. `CreationDate` is kept as a regular column, so the amount of pre-publication work isn't lost, manual features can use real creation recency, and (visible date - creation date) measures how long work was kept private.
+   - In the report, "active" for notebooks means "published or updated something visible". State this explicitly.
+   - Featuretools' windowed aggregates use the time column (the visible date), so its automatic recency features show a spike on the publish day, while manual features can use `CreationDate`. Mention this when comparing the manual and automatic baselines.
+   - **Limitation:** Datasets and Models can also be private first, but have no made-public column, so they're timed by `CreationDate`. Check whether their last weeks look thinner.
+3. **Rule for every table: any date column other than the time column must be <= the row's time column**, so that its value is known when the row becomes visible. Columns that break this (e.g. `MedalAwardDate`, a deadline after the time column) are dropped or must be justified in the report's leakage section.
+
+### Open: notebooks without `MadePublicDate`
+24,107 of 2,069,340 notebooks have no `MadePublicDate` (186 have no date at all), covering 114,932 versions. Find a pattern (e.g. creation years) before deciding whether to keep them and how to time them.
