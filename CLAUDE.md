@@ -38,6 +38,7 @@ Summaries of earlier conversations (including ones in the claude.ai project) are
 
 - `notes/hw1-checkpoint-decisions.md`: the HW1 checkpoint (submitted 15/11/26). It covers the Meta Kaggle snapshot and the 19 tables kept in the schema, the column-dropping rules, the user-retention task (30-day windows, AUC, temporal split with a gap) and the open items still to do for HW1.
 - `notes/hw1-checkpoint-feedback.md`: the staff reply to the checkpoint (approved conditionally: the final schema must keep real numeric, categorical and text columns).
+- `notes/hw1-data-findings.md`: facts checked against the raw CSVs (column formats, sniffing pitfalls, snapshot end and timezone, per-table TODOs). Add to it as Phase 1 continues.
 - `notes/hw1-game-plan.md`: the phased plan for finishing HW1 after the checkpoint (setup, verification, split design, `prepare_data.py`, baselines, report), with the stop points where later work could be invalidated.
 
 Treat these as settled unless the student brings them up again. If a later conversation changes or adds decisions, update the notes file or add a new one.
@@ -45,6 +46,26 @@ Treat these as settled unless the student brings them up again. If a later conve
 ## Current state
 
 So far the repo holds documentation (this file, `notes/`, `docs/`) and the uv environment (`pyproject.toml`, `uv.lock`). No HW1 code exists yet (no `prepare_data.py`), and there's no linter config or tests. Don't assume a test runner. Check what has been added since, and update this file as code and tooling are added.
+
+## Code layout
+
+Agreed layout (create folders as they're needed):
+
+```
+notebooks/        # EDA, split design, baselines and experiments (committed), numbered: 01_timestamps.ipynb, 02_split_design.ipynb, 03_baselines.ipynb, ...
+src/              # pipeline logic that any reported number depends on
+prepare_data.py   # entry point required by the spec
+notes/            # conclusions in words; notebooks hold the evidence
+docs/             # specs (ignored), course loader (ignored), report .tex (committed)
+data/             # raw snapshot and generated datasets (ignored)
+```
+
+Rules:
+1. **If code changes a number in the report, it lives in `src/`.** That covers the time-cutoff feature building, the train/val/test split and the evaluation (AUC). Notebooks import it and never copy it, because copied leakage-sensitive code drifts. HW2 reuses this code. Pipeline code never imports from notebooks.
+2. **Numbers that go into the report come from a clean "Restart & Run All"**, never from a notebook with hidden state.
+3. Notebooks run with `notebooks/` as the working directory, so build paths from the repo root (e.g. `ROOT = Path.cwd().parent`).
+4. Clear or keep only small outputs before committing a notebook.
+5. Jupyter is a dev dependency (`uv add --dev jupyter`), not needed to run `prepare_data.py`.
 
 ## Workflow
 
