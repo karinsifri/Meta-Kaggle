@@ -40,6 +40,7 @@ Summaries of earlier conversations (including ones in the claude.ai project) are
 - `notes/hw1-checkpoint-feedback.md`: the staff reply to the checkpoint (approved conditionally: the final schema must keep real numeric, categorical and text columns).
 - `notes/hw1-data-findings.md`: facts checked against the raw CSVs (column formats, sniffing pitfalls, snapshot end and timezone, per-table TODOs). Add to it as Phase 1 continues.
 - `notes/hw1-game-plan.md`: the phased plan for finishing HW1 after the checkpoint (setup, verification, split design, `prepare_data.py`, baselines, report), with the stop points where later work could be invalidated.
+- `notes/piazza-rulings.md`: summary of staff answers from Piazza, in the student's own words (submit the clean dataset only, features may use any record available before t across splits, label-availability time, coin flip for baseline-1 ties). When the student pastes Piazza Q&A, add only the extracted rulings here, in your own words. Don't save the original questions or answers anywhere in the repo, committed or not.
 
 Treat these as settled unless the student brings them up again. If a later conversation changes or adds decisions, update the notes file or add a new one.
 
