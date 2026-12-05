@@ -33,3 +33,9 @@ Entries before 3/12/26 were rebuilt from git history and `notes/`. Lines marked 
 - **Asked:** what to do next; start this log; how to check what `ModelVersions.OriginalPublishDate` means; help writing the DuckDB queries (before/same/after comparison, time-of-day distribution); write up the findings and organize notebook 01.
 - **Used:** the queries, after the explanation of `strptime`/`strftime`/`date_diff`/`FILTER`. I ran them myself. Claude suggested the interpretation (outside release date, not made-public), and the results back it: 0 rows after creation, 276 before. The decision (time = `CreationDate`, keep `OriginalPublishDate`) is mine. Claude wrote the notes and moved the notebook cells into a `ModelVersions` section.
 - **Verified:** the numbers in the notes are copied from my query outputs. *(fill in: re-ran the notebook after the reorganization?)*
+
+## 3-4/12/26: Submissions (Claude Code)
+- **Asked:** interpret my `ScoreDate` vs `SubmissionDate` query and the `describe`/NULL counts; which columns are known at submission time; organize the notebook and notes.
+- **Used:** the column-by-column rule 3 framing and the list of follow-up queries. I wrote and ran the queries. No decisions made yet.
+- **Problem:** I pasted a truncated `describe` output (missing the private-score columns), and Claude concluded the table had no private scores. It caught this when reading the saved notebook output and corrected it. Lesson: check the full output, and Claude should check claims against the notebook when it can.
+- **Verified:** numbers copied from my query outputs; the column list checked against the saved `describe` output.

@@ -32,6 +32,19 @@ Inferred types: `Id`, `ModelId`, `CreatorUserId` BIGINT; `Title`, `Subtitle`, `M
 - Round creation times are negligible. `00:00:00` is the most common time of day but covers only 9 rows (8 of them with a publish date). Other top times have 5-6 rows, from versions uploaded within the same second.
 - Decision: see "Time handling and public visibility" in `hw1-checkpoint-decisions.md`.
 
+## Submissions (in progress, 3-4/12/26)
+Inferred types: `Id`, `SubmittedUserId`, `TeamId` BIGINT; `SourceKernelVersionId` VARCHAR (most likely mostly NULL in the sniffed sample, so declare it BIGINT); `SubmissionDate`, `ScoreDate` DATE; `IsAfterDeadline`, `IsSelected` BOOLEAN; `PublicScoreLeaderboardDisplay`, `PublicScoreFullPrecision`, `PrivateScoreLeaderboardDisplay`, `PrivateScoreFullPrecision` DOUBLE.
+- 19,898,727 rows. **`SubmissionDate` has 0 NULLs**, and `ScoreDate` is NULL in 598,412 (3.0%). Why it's NULL (e.g. failed submissions) isn't checked.
+- `ScoreDate` vs `SubmissionDate` (rows with a score date): **90.5% same day**, **9.1% after** (median 10 days, max 1,948), **0.45% before** (86,778 rows, median 4, max 20). "Scored before submitted" can't happen if the names are literal, so one of the columns means something else for those rows.
+- Leaning (not yet decided): time column = `SubmissionDate`.
+- Open, applying rule 3 (is the value known at `SubmissionDate`?):
+  - `ScoreDate`: breaks rule 3 in 9.1% of rows.
+  - Public scores: known only at `ScoreDate`; may have been overwritten by re-scoring.
+  - **Private scores**: normally revealed at competition end, so a likely leakage source.
+  - `IsSelected`: possibly the final selection, set later (unverified).
+  - `SourceKernelVersionId`: can point to a `KernelVersions` row whose (public-date) time is later than the submission.
+- Next queries: relation x `IsAfterDeadline`; late `ScoreDate` vs competition `DeadlineDate` (via `TeamId` -> `Teams`); `SELECT *` on 10 "before" rows.
+
 ## Kernels without `MadePublicDate` (investigated 2/12/26)
 24,107 of 2,069,340 notebooks have no `MadePublicDate`.
 - **186 have no `CreationDate` either.** These are empty shells: no current or first version, 0 views/comments/votes, slugs like `notebookda31d416db`, `meow1-1`, `demo1`. Dropping them is easy to justify.
